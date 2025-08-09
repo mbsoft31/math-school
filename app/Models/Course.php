@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property-read \App\Models\User     $author
  * @property-read \Illuminate\Support\Collection|\App\Models\Lesson[] $lessons
+ * @method static create(mixed $validated)
  */
 class Course extends Model
 {

@@ -25,6 +25,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read \App\Models\Course                 $course
  * @property-read \Illuminate\Support\Collection|\App\Models\Section[]    $sections
  * @property-read \Illuminate\Support\Collection|\App\Models\Checkpoint[] $checkpoints
+ * @method static create(mixed $data)
  */
 class Lesson extends Model
 {
