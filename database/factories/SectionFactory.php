@@ -20,7 +20,7 @@ class SectionFactory extends Factory
         return [
             'lesson_id' => Lesson::factory()->state(['type' => 'markdown']),
             'title'     => $this->faker->sentence(4),
-            'order'     => $this->faker->numberBetween(1, 20),
+            'order'     => null,
             'body'      => "## " . $this->faker->sentence(3) . "\n\n" . $this->faker->paragraphs(2, true),
         ];
     }

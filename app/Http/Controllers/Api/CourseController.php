@@ -16,8 +16,11 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 class CourseController extends Controller
 {
     /**
-     * GET /api/courses
-     * List courses with minimal lesson data.
+     * List courses (public)
+     *
+     * @group Public: Courses
+     * @apiResourceCollection App\Http\Resources\CourseListResource
+     * @apiResourceModel App\Models\Course paginate=15
      */
     public function index(): AnonymousResourceCollection
     {
@@ -31,8 +34,11 @@ class CourseController extends Controller
     }
 
     /**
-     * GET /api/courses/{course}
-     * Show a course with its ordered lessons.
+     * Show a course (public)
+     *
+     * @group Public: Courses
+     * @apiResource App\Http\Resources\CourseDetailResource
+     * @apiResourceModel App\Models\Course
      */
     public function show(Course $course): CourseDetailResource
     {

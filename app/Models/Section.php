@@ -41,6 +41,16 @@ class Section extends Model
         'order' => 'integer',
     ];
 
+    protected static function booted(): void
+    {
+        static::creating(function (Section $section): void {
+            if (is_null($section->order)) {
+                $max = (int) (Section::where('lesson_id', $section->lesson_id)->max('order') ?? 0);
+                $section->order = $max + 1;
+            }
+        });
+    }
+
     /**
      * Parent lesson.
      */

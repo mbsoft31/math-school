@@ -19,17 +19,13 @@ class CourseLessonSectionSeeder extends Seeder
     public function run(): void
     {
         // Find or create an author to own the course.
-        $authorId = (int) (DB::table('users')->value('id') ?? 0);
-        if ($authorId === 0) {
-            $authorId = (int) DB::table('users')->insertGetId([
-                'name' => 'Author One',
-                'email' => 'author@example.com',
-                'password' => Hash::make('password'),
-                'email_verified_at' => now(),
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-        }
+        $author = \App\Models\User::factory()->create([
+            'name' => 'Author One',
+            'email' => 'author@example.com',
+            'password' => Hash::make('password'),
+            'email_verified_at' => now(),
+        ]);
+        $authorId = $author->id;
 
         $now = CarbonImmutable::now();
 

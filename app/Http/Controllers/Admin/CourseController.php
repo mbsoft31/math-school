@@ -23,7 +23,11 @@ class CourseController extends Controller
     }
 
     /**
-     * Display a listing of the courses.
+     * List courses (admin)
+     * @group Admin: Courses
+     * @authenticated
+     * @apiResourceCollection App\Http\Resources\CourseListResource
+     * @apiResourceModel App\Models\Course paginate=15
      */
     public function index(): JsonResponse
     {
@@ -35,8 +39,8 @@ class CourseController extends Controller
         return response()->json($courses);
     }
 
-    /**
-     * Store a newly created course.
+    /** @group Admin: Courses @authenticated
+     * @response 201 {}
      */
     public function store(CourseStoreRequest $request): JsonResponse
     {
@@ -45,8 +49,9 @@ class CourseController extends Controller
         return response()->json($course, ResponseAlias::HTTP_CREATED);
     }
 
-    /**
-     * Display the specified course.
+    /** @group Admin: Courses @authenticated
+     * @apiResource App\Http\Resources\CourseDetailResource
+     * @apiResourceModel App\Models\Course
      */
     public function show(Course $course): JsonResponse
     {
@@ -55,8 +60,8 @@ class CourseController extends Controller
         return response()->json($course);
     }
 
-    /**
-     * Update the specified course.
+    /** @group Admin: Courses @authenticated
+     * @response 200 {}
      */
     public function update(CourseUpdateRequest $request, Course $course): JsonResponse
     {
@@ -65,8 +70,8 @@ class CourseController extends Controller
         return response()->json($course);
     }
 
-    /**
-     * Remove the specified course.
+    /** @group Admin: Courses @authenticated
+     * @response 204
      */
     public function destroy(Course $course): JsonResponse
     {

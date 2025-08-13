@@ -15,3 +15,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
+
+Route::get('/courses', function () {
+    return Inertia::render('Courses/Index');
+});

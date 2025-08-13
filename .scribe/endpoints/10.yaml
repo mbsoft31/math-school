@@ -1,0 +1,226 @@
+name: 'Runtime: Checkpoints'
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - POST
+    uri: 'api/lessons/{lesson_id}/checkpoints/{checkpoint_id}/start'
+    metadata:
+      groupName: 'Runtime: Checkpoints'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Start a checkpoint attempt'
+      description: 'Start (or resume) an active attempt for the authenticated user.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      lesson_id:
+        name: lesson_id
+        description: 'The ID of the lesson.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      checkpoint_id:
+        name: checkpoint_id
+        description: 'The ID of the checkpoint.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      lesson:
+        name: lesson
+        description: 'The lesson ID.'
+        required: true
+        example: 12
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      checkpoint:
+        name: checkpoint
+        description: 'The checkpoint ID.'
+        required: true
+        example: 34
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      lesson_id: 16
+      checkpoint_id: 16
+      lesson: 12
+      checkpoint: 34
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: '{"id":1,"checkpoint_id":34,"user_id":5,"status":"started","score":null,...}'
+        headers: []
+        description: Started
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - PATCH
+    uri: 'api/attempts/{attempt_id}/answer'
+    metadata:
+      groupName: 'Runtime: Checkpoints'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Save/overwrite the current answer'
+      description: ''
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      attempt_id:
+        name: attempt_id
+        description: 'The ID of the attempt.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      attempt:
+        name: attempt
+        description: 'The attempt ID.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      attempt_id: 16
+      attempt: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      answer_text:
+        name: answer_text
+        description: ''
+        required: false
+        example: '"My reasoning"'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        custom: []
+      answer_data:
+        name: answer_data
+        description: ''
+        required: false
+        example:
+          selected: B
+        type: object
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        custom: []
+    cleanBodyParameters:
+      answer_text: '"My reasoning"'
+      answer_data:
+        selected: B
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: '{"id":1,"status":"started","answer":{"answer_text":"My reasoning"}}'
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: 'api/attempts/{attempt_id}/submit'
+    metadata:
+      groupName: 'Runtime: Checkpoints'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Submit the attempt'
+      description: ''
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      attempt_id:
+        name: attempt_id
+        description: 'The ID of the attempt.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      attempt:
+        name: attempt
+        description: 'The attempt ID.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      attempt_id: 16
+      attempt: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: '{"id":1,"status":"completed","score":1.0}'
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []

@@ -8,21 +8,21 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Checkpoint resource (minimal until schema is finalized).
- *
  * @mixin \App\Models\Checkpoint
  */
 class CheckpointResource extends JsonResource
 {
-    /**
-     * @return array<string, mixed>
-     */
     public function toArray(Request $request): array
     {
         return [
-            'id'          => $this->id,
-            'lesson_id'   => $this->lesson_id,
-            'question_id' => $this->question_id,
+            'id'               => $this->id,
+            'lesson_id'        => $this->lesson_id,
+            'question_id'      => $this->question_id,
+            'trigger_type'     => $this->trigger_type?->value,
+            'timecode_seconds' => $this->timecode_seconds,
+            'section_order'    => $this->section_order,
+            'required'         => $this->required,
+            'hint'             => $this->hint,
         ];
     }
 }

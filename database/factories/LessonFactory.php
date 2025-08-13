@@ -36,7 +36,7 @@ class LessonFactory extends Factory
             'course_id'   => Course::factory(),
             'title'       => $this->faker->sentence(5),
             'description' => $this->faker->optional()->paragraph(),
-            'order'       => $this->faker->numberBetween(1, 50),
+            'order'       => null,
             'type'        => $type,
             'content_url' => $contentUrl,
             'body'        => $body,

@@ -60,6 +60,16 @@ class Lesson extends Model
         'order' => 'integer',
     ];
 
+    protected static function booted(): void
+    {
+        static::creating(function (Lesson $lesson): void {
+            if (is_null($lesson->order)) {
+                $max = (int) (Lesson::where('course_id', $lesson->course_id)->max('order') ?? 0);
+                $lesson->order = $max + 1;
+            }
+        });
+    }
+
     /**
      * Parent course.
      */

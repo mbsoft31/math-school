@@ -16,8 +16,11 @@ use Illuminate\Http\Response;
 class SectionController extends Controller
 {
     /**
-     * GET /api/lessons/{lesson}/sections/{section}
-     * Return a section, ensuring it belongs to the given lesson.
+     * Show a section of a lesson (public)
+     *
+     * @group Public: Sections
+     * @apiResource App\Http\Resources\SectionResource
+     * @apiResourceModel App\Models\Section
      */
     public function show(Lesson $lesson, Section $section): SectionResource
     {

@@ -35,8 +35,8 @@ class SectionController extends Controller
         return response()->json($sections);
     }
 
-    /**
-     * Store a newly created section.
+    /** @group Admin: Sections @authenticated
+     * @response 201 {}
      */
     public function store(SectionStoreRequest $request): JsonResponse
     {
@@ -48,8 +48,9 @@ class SectionController extends Controller
         );
     }
 
-    /**
-     * Display the specified section.
+    /** @group Admin: Sections @authenticated
+     * @apiResource App\Http\Resources\SectionResource
+     * @apiResourceModel App\Models\Section
      */
     public function show(Section $section): JsonResponse
     {
@@ -58,8 +59,8 @@ class SectionController extends Controller
         return response()->json($section);
     }
 
-    /**
-     * Update the specified section.
+    /** @group Admin: Sections @authenticated
+     * @response 201 {}
      */
     public function update(SectionUpdateRequest $request, Section $section): JsonResponse
     {
@@ -68,8 +69,8 @@ class SectionController extends Controller
         return response()->json($section->fresh()->load('lesson:id,title,course_id'));
     }
 
-    /**
-     * Remove the specified section.
+    /** @group Admin: Sections @authenticated
+     * @response 204
      */
     public function destroy(Section $section): JsonResponse
     {

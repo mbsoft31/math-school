@@ -8,7 +8,8 @@
         "format": "prettier --write resources/",
         "format:check": "prettier --check resources/",
         "lint": "eslint . --fix",
-        "types": "tsc --noEmit"
+        "types": "tsc --noEmit",
+        "types:api": "openapi-typescript storage/app/private/scribe/openapi.yaml -o resources/js/types/api.d.ts"
     },
     "devDependencies": {
         "@eslint/js": "^9.19.0",

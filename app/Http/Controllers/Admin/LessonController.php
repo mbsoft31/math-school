@@ -36,8 +36,8 @@ class LessonController extends Controller
         return response()->json($lessons);
     }
 
-    /**
-     * Store a newly created lesson.
+    /** @group Admin: Lessons @authenticated
+     * @response 201 {}
      */
     public function store(LessonStoreRequest $request): JsonResponse
     {
@@ -55,8 +55,9 @@ class LessonController extends Controller
         return response()->json($lesson->load('course:id,title'), ResponseAlias::HTTP_CREATED);
     }
 
-    /**
-     * Display the specified lesson.
+    /** @group Admin: Lessons @authenticated
+     * @apiResource App\Http\Resources\LessonResource
+     * @apiResourceModel App\Models\Lesson
      */
     public function show(Lesson $lesson): JsonResponse
     {
@@ -69,8 +70,8 @@ class LessonController extends Controller
         return response()->json($lesson);
     }
 
-    /**
-     * Update the specified lesson.
+    /** @group Admin: Lessons @authenticated
+     * @response 200 {}
      */
     public function update(LessonUpdateRequest $request, Lesson $lesson): JsonResponse
     {
@@ -92,8 +93,8 @@ class LessonController extends Controller
         return response()->json($lesson->fresh()->load('course:id,title'));
     }
 
-    /**
-     * Remove the specified lesson.
+    /** @group Admin: Lessons @authenticated
+     * @response 200 {}
      */
     public function destroy(Lesson $lesson): JsonResponse
     {

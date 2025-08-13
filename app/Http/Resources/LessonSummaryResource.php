@@ -23,7 +23,8 @@ class LessonSummaryResource extends JsonResource
             'id'         => $this->id,
             'course_id'  => $this->course_id,
             'title'      => $this->title,
-            'description'=> $this->when(isset($this->description), $this->description),
+            //'description'=> $this->when(isset($this->description), $this->description),
+            'description' => $this->description ?? null, // <-- include this
             'order'      => $this->order,
             'type'       => is_string($this->type) ? $this->type : $this->type->value,
             'content_url'=> $this->when(isset($this->content_url), $this->content_url),

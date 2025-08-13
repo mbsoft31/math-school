@@ -17,9 +17,8 @@ class LessonUpdateRequest extends FormRequest
         return true;
     }
 
-    public function rules(): array
+    /*public function rules(): array
     {
-        /** @var \App\Models\Lesson $lesson */
         $lesson = $this->route('lesson');
 
         return [
@@ -36,6 +35,38 @@ class LessonUpdateRequest extends FormRequest
             'type'        => ['sometimes', Rule::in(['video', 'pdf', 'markdown'])],
             'content_url' => ['nullable', 'url'],
             'body'        => ['nullable', 'string'],
+        ];
+    }*/
+
+    public function rules(): array
+    {
+        /** @var \App\Models\Lesson|null $lesson */
+        $lesson = $this->route('lesson');
+        $courseId = $lesson?->course_id ?? (int) $this->input('course_id');
+
+        $uniqueOrder = Rule::unique('lessons')
+            ->where(fn ($q) => $q->where('course_id', $courseId));
+
+        if ($lesson) {
+            $uniqueOrder = $uniqueOrder->ignore($lesson->id);
+        }
+
+        $type = $this->input('type', $lesson?->type?->value);
+
+        return [
+            'course_id'     => ['sometimes', 'integer', 'exists:courses,id'],
+            'title'         => ['sometimes', 'string', 'max:255'],
+            'description'   => ['nullable', 'string'],
+            'order'         => ['sometimes', 'integer', 'min:1', $uniqueOrder],
+            'type'          => ['sometimes', Rule::in(['video', 'pdf', 'markdown'])],
+            'content_url'   => [
+                Rule::requiredIf(fn () => $type !== 'markdown'),
+                'nullable', 'string', 'max:2048',
+            ],
+            'body'          => [
+                Rule::requiredIf(fn () => $type === 'markdown'),
+                'nullable', 'string',
+            ],
         ];
     }
 

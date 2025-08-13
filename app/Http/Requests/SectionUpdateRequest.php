@@ -17,9 +17,8 @@ class SectionUpdateRequest extends FormRequest
         return true;
     }
 
-    public function rules(): array
+    /*public function rules(): array
     {
-        /** @var \App\Models\Section $section */
         $section = $this->route('section');
 
         return [
@@ -33,6 +32,26 @@ class SectionUpdateRequest extends FormRequest
                     ->ignore($section->id),
             ],
             'body'  => ['sometimes', 'string'],
+        ];
+    }*/
+    public function rules(): array
+    {
+        /** @var \App\Models\Section|null $section */
+        $section = $this->route('section');
+        $lessonId = $section?->lesson_id ?? (int) $this->input('lesson_id');
+
+        $uniqueOrder = Rule::unique('sections')
+            ->where(fn ($q) => $q->where('lesson_id', $lessonId));
+
+        if ($section) {
+            $uniqueOrder = $uniqueOrder->ignore($section->id);
+        }
+
+        return [
+            'lesson_id'  => ['sometimes', 'integer', 'exists:lessons,id'],
+            'title'      => ['sometimes', 'string', 'max:255'],
+            'order'      => ['sometimes', 'integer', 'min:1', $uniqueOrder],
+            'body'       => ['sometimes', 'string'],
         ];
     }
 }
